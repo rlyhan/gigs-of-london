@@ -3,7 +3,8 @@ import OpenAI from "openai";
 import { GigSuggestion } from "@/types";
 
 const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY!,
+    apiKey: process.env.GEMINI_API_KEY!,
+    baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
 });
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -37,7 +38,7 @@ Return ONLY a JSON object shaped like:
 `;
 
         const completion = await openai.chat.completions.create({
-            model: "gpt-4o-mini",
+            model: "gemini-3.1-flash-lite",
             response_format: { type: "json_object" },
             messages: [{ role: "user", content: prompt }],
             temperature: 0,

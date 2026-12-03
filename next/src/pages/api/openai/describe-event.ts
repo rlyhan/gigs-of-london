@@ -2,7 +2,8 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import OpenAI from "openai";
 
 const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY!,
+    apiKey: process.env.GEMINI_API_KEY!,
+    baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
 });
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -36,7 +37,7 @@ Example tone: "Known for his heartfelt pop melodies and captivating performances
 
     try {
         const completion = await openai.chat.completions.create({
-            model: "gpt-4o-mini",
+            model: "gemini-3.1-flash-lite",
             messages: [{ role: "user", content: prompt }],
             temperature: 0.7,
             max_tokens: 200,
